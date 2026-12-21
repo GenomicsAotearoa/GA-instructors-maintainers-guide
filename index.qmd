@@ -9,6 +9,13 @@ format: html
 
 \
 
-#### This guide is for instructors and maintainers of GA workshops
+#### This guide is for instructors and maintainers of GA workshops.
+
+Contents:
+
+* The general schedule for each workshop (for some in both one-day and two-day formats) as easily copy-pasteable tables   
+* Specific instructions on how to set up the resources for some of the workshops (different instructions for 'Training environment' (TE) based workshops vs workshops run on the REANNZ HPC using the GA training project nesi02659) 
+* Trainer tips and tricks for running workshops on a Training environment (TE) 
+
 
 \

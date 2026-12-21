@@ -314,6 +314,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./event-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Event setup</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./trainer-tips.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Trainer Tips</span></a>
   </div>
@@ -358,7 +364,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">October 21, 2026</p>
+      <p class="date-modified">December 17, 2026</p>
     </div>
   </div>
     
@@ -1731,6 +1737,8 @@ document.addEventListener("DOMContentLoaded", function () {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            // default icon
+            link.classList.add("external");
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

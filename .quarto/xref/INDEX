@@ -34,5 +34,8 @@
   },
   "pangenome-workshop-setup.qmd": {
     "pangenome-workshop-setup.html": "fa337241"
+  },
+  "event-setup.qmd": {
+    "event-setup.html": "c2ef5322"
   }
 }

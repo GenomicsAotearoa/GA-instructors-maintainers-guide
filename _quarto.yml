@@ -21,6 +21,8 @@ website:
         text: Bash/HPC workshop setup 
       - href: pangenome-workshop-setup.qmd
         text: Pangenomes workshop setup 
+      - href: event-setup.qmd
+        text: Event setup 
       - href: trainer-tips.qmd
         text: Trainer Tips
 
@@ -36,6 +38,7 @@ format:
       dark: darkly
     toc: true
     link-external-newwindow: true
+    link-external-icon: true
 
 filters:
   - fontawesome

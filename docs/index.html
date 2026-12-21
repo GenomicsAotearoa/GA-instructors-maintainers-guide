@@ -314,6 +314,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./event-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Event setup</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./trainer-tips.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Trainer Tips</span></a>
   </div>
@@ -336,8 +342,15 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="images/GA-Logo-Bioinformatics-Training-black.png" class="img-fluid"></p>
 <p><br>
 </p>
-<section id="this-guide-is-for-instructors-and-maintainers-of-ga-workshops" class="level4">
-<h4 class="anchored" data-anchor-id="this-guide-is-for-instructors-and-maintainers-of-ga-workshops">This guide is for instructors and maintainers of GA workshops</h4>
+<section id="this-guide-is-for-instructors-and-maintainers-of-ga-workshops." class="level4">
+<h4 class="anchored" data-anchor-id="this-guide-is-for-instructors-and-maintainers-of-ga-workshops.">This guide is for instructors and maintainers of GA workshops.</h4>
+<p>Contents:</p>
+<ul>
+<li>The general schedule for each workshop (for some in both one-day and two-day formats) as easily copy-pasteable tables<br>
+</li>
+<li>Specific instructions on how to set up the resources for some of the workshops (different instructions for ‘Training environment’ (TE) based workshops vs workshops run on the REANNZ HPC using the GA training project nesi02659)</li>
+<li>Trainer tips and tricks for running workshops on a Training environment (TE)</li>
+</ul>
 <p><br>
 </p>
 
@@ -449,6 +462,8 @@ ul.task-list li input[type="checkbox"] {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            // default icon
+            link.classList.add("external");
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

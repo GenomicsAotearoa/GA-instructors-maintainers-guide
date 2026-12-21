@@ -1,0 +1,249 @@
+---
+title: "Event Setup instructions on REANNZ"
+format: html
+date-modified: last-modified
+---
+
+
+
+Event set up guide for:   
+
+* Otago Bioinformatics Spring School (OBSS) {{< fa brands github >}}: [OBSS GitHub Organisation](https://github.com/otagobioinformaticsspringschool)
+* Metagenomics Summer School (MGSS)  {{< fa brands github >}}: [MGSS GitHub Repo](https://github.com/GenomicsAotearoa/metagenomics_summer_school)
+* other multi-day events
+
+These workshops are run on the REANNZ HPC cluster.
+
+All learners and instructors will need to have an account on the REANNZ HPC cluster and will need to be added to the GA training project nesi02659 as team members before the workshop. Instructors could be added as principle investigators if it is expected they will use the GA training project nesi02659 for future training. All team members are periodically removed after events have concluded.  
+
+## Instructions - Dataset setup
+
+Each user should get their own copy of the example datasets. These copies will be made in the nobackup dir, but the original dataset is stored in the project dir. The very first thing all learners and instructors will do in the workshop is to make a copy of the example datasets and create a symbolic link in their home directory. The benefit of this that:
+
+- Everyone can work on their own copy of the dataset without interfering with each other.  
+- Everyone's path to the dataset will be the same e.g., (`~/EventName_year`), so all workshop instructions will work for everyone.
+
+
+The original datasets should be stored in the project dir:  
+
+```bash
+/nesi/project/nesi02659/EventName_year
+```
+Replacing `EventName_year` with the name of the actual event and current year. 
+
+Many workshops will need a `resources` directory or resource files that are too large (several GB or more in size) to be copied to every learners own dir. In this case, a symlink to the original resource files in the project dir can be made in the template instead. Alternatively, the path to the resource files could be hard coded in the workshop instructions. 
+
+
+**Steps:**
+
+1. Make a directory to house the original files for the event in the project dir. 
+
+```bash
+cd /nesi/project/nesi02659/
+```
+
+```bash
+mkdir <EventName_year> # replace with real name/year 
+```
+```bash
+cd <EventName_year> # replace with real name/year
+```
+
+2. Make a `resources` directory (if needed), and copy or move the files to this directory.
+
+```bash
+mkdir resources
+```  
+
+```bash
+cp /path/to/resource/files/* resources/
+```
+
+3. Make a `datasets` directory, and copy or move the files to this directory. 
+
+```bash
+mkdir datasets
+```
+
+```bash
+cp /path/to/dataset/files/* datasets/
+```
+
+You should now have:
+
+`/nesi/project/nesi02659/<EventName_year>/resources/`
+`/nesi/project/nesi02659/<EventName_year>/datasets/`
+
+
+4. Put a copy of the `setup.sh` script in the event dir/ This script will be used by all learners and instructors to make a copy of the datasets and create a symbolic link in their home directory.
+
+```bash
+nano setup.sh
+```
+
+Paste the following into the file, replacing `<EventName_year>` with the name of the actual event and current year.
+
+```
+#!/bin/bash
+# Run once to set up. Run again to restore the original files.
+# Edits to copied files are LOST; files with new names are kept.
+set -euo pipefail
+
+## folder in /nesi/project/nesi02659 with workshop data
+WORKSHOP="EventName_YEAR"
+
+
+## folder in nobackup/nesi02659 for user scratch data
+SCRATCH="EventName_YEAR"
+TMPL=".template"
+
+
+SRC="/nesi/project/nesi02659/${WORKSHOP}/${TMPL}"
+DEST="/nesi/nobackup/nesi02659/${SCRATCH}/users/${USER}"
+
+mkdir -p "${DEST}"
+echo "Copying workshop files to ${DEST}"
+cp -r --remove-destination "${SRC}/." "${DEST}/"
+chmod -R g+rw "${DEST}"
+
+echo "Linking ~/${WORKSHOP} to ${DEST}"
+ln -sfnT "${DEST}" "${HOME}/${WORKSHOP}"
+
+echo "Done."
+```
+
+
+5. Create a `.template` directory in the event dir, and copy the datasets into it. This will be used to make copies for each learner and instructor.
+
+```bash
+mkdir .template
+```
+
+Your set-up should now look like this:
+
+```bash
+cd /nesi/project/nesi02659/<EventName_year>
+ls -aF
+```
+```
+./  ../  datasets/  resources/  setup.sh  .template/
+```
+
+6.  Copy the contents of the`datasets` to the hidden template folder (use `datasets/.` instead of `datasets/*` to copy any hidden dirs/files)
+```bash
+cp -r datasets/. .template/
+```
+
+7. Make a symbolic link to the resources dir (if using one) in the hidden template dir
+
+```bash
+ln -s /nesi/project/nesi02659/<EventName_year>/resources .template/resources
+```
+Hint: use the full path as above to create the symlink correctly. 
+
+8. Set up dir in nobackup to house all the copies of the datasets for each learner and instructor. 
+
+
+```bash
+cd /nesi/nobackup/nesi02659/
+mkdir -p <EventName_year>/users # replace with real name/year
+```
+
+### Permissions
+
+All original files (`datasets/`, `resources/`, `.template/` and `setup.sh`) should be protected from accidental deletion or modification. Exactly how you do this is up to the event owner and instructors, but here is a fairly simple solution. 
+
+All learners and instructors are in the project group (`nesi02659`), so "group" permissions apply to everyone at the workshop. Giving the group write access means giving every learner write access, which is where problems tend to arise. These instructions remove write for group from everything, which also means that other co-instructors won't be able to make changes after the owner has done this. 
+
+**Recommended default**
+
+Make the owner the only person who can modify the originals, and give the group read and execute only. First remove write from the event dir itself:
+
+```bash
+cd /nesi/project/nesi02659/
+chmod g-w /nesi/project/nesi02659/<EventName_year>
+```
+
+Then change permissions of all the files and dirs within the event dir:
+
+```bash
+cd /nesi/project/nesi02659/<EventName_year>
+
+# owner: read/write/execute; group: read/execute; others: none
+chmod -R u=rwX,g=rX,o= datasets resources .template
+chmod 750 setup.sh
+```
+
+Check the result with:
+
+```bash
+ls -laF
+```
+
+```
+drwxrws---+ 1 username nesi02659   0 Dec 21 11:08 ./
+drwxrws---+ 1 root     nesi02659   0 Dec 17 14:59 ../
+drwxr-s---+ 1 username nesi02659   0 Dec 21 11:07 datasets/
+drwxr-s---+ 1 username nesi02659   0 Dec 17 17:00 resources/
+-rwxr-x---+ 1 username nesi02659 722 Dec 18 15:32 setup.sh*
+drwxr-s---+ 1 username nesi02659   0 Dec 21 11:08 .template/
+```
+
+- `r`, `w` and `x` are read, write and execute. 
+- The `s` in the group column (setgid) is inherited from the parent dir. It makes new files and subdirs belong to the project group instead of the creator's personal group and applies execute permissions so that group members can enter that dir. 
+- The `+` means an ACL is also present (typical on REANNZ HPC). Check it with `getfacl <file>`, because ACLs can grant or limit access beyond what `ls -l` shows. See [REANNZ documentation.](https://docs.nesi.org.nz/Storage/File_Permissions_and_Groups/)
+
+
+
+
+**Setup done - Now ready for learners and instructors to copy the datasets for the workshop.**
+
+
+## Instructions - Beginning of the workshop
+
+All learners and instructors will need to run the `setup.sh` script at the beginning of the workshop to make a copy of the datasets and create a symbolic link in their home directory.
+
+```bash
+bash /nesi/project/nesi02659/<EventName_year>/setup.sh
+```
+
+The datasets will now be accessible through a **symbolic link** in the users home directory. This simplifies the instructions for the workshop, as all learners and instructors will have the same path to the datasets: 
+
+```bash
+cd ~/<EventName_year>
+``` 
+
+The full path to every users dataset is:
+
+```bash
+cd /nesi/nobackup/nesi02659/<EventName_year>/users/$USER
+```
+
+
+> **Notes:**   
+
+> * It does not matter where in the filesystem the script is run from, the symlink will always be created in the users home directory.  
+* The script can be run multiple times, and will always restore the original files in the users copy of the datasets. Any edits to the copied (original) files will be lost, but any new files created by the user will be kept.  
+* Double check the permissions on files in project dir. You do not want learners to be able to modify or delete the original files. Copies made from the `.template` using the `setup.sh` script includes a `chmod` line to ensure learners/instructors copies can be editted by group (so that instructors can modify or delete files later). 
+
+
+### Tree view of the directory structure:
+
+```text
+/nesi/project/nesi02659/<EventName_year>/     # original files (project dir)
+├── datasets/                                  # original datasets
+├── resources/                                 # large resource files (owner-writable only)
+├── setup.sh                                   # run by every learner/instructor
+└── .template/                                 # hidden: source for each user's copy
+    ├── <contents of datasets/>                # copied from datasets/
+    └── resources -> /nesi/project/nesi02659/<EventName_year>/resources   # symlink
+
+/nesi/nobackup/nesi02659/<EventName_year>/    # scratch (nobackup)
+└── users/
+    ├── <username_1>/                          # copy of .template (made by setup.sh)
+    ├── <username_2>/
+    └── ...
+
+/home/<username>/
+└── <EventName_year> -> /nesi/nobackup/nesi02659/<EventName_year>/users/<username>
+```
